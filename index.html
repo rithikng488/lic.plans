@@ -1,0 +1,61 @@
+!DOCTYPE html>
+<html>
+<head>
+    <title>LIC Plan Suggestion</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f1f1;
+            padding: 50px;
+            text-align: center;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>LIC Plan Suggestion Tool</h1>
+    <p>Enter your age to get the best LIC plan for you</p>
+
+    <input type="number" id="ageInput" placeholder="Enter your age" />
+    <button onclick="suggestPlan()">Get Plan</button>
+
+    <div id="result"></div>
+
+    <script>
+        function suggestPlan() {
+            let age = document.getElementById("ageInput").value;
+            let resultDiv = document.getElementById("result");
+            let plan = "";
+
+            if (!age || age <= 0) {
+                resultDiv.innerHTML = "Please enter a valid age.";
+                return;
+            }
+
+            age = parseInt(age);
+
+            if (age < 18) {
+                plan = "Jeevan Tarun (for children)";
+            } else if (age >= 18 && age <= 30) {
+                plan = "LIC Tech Term Plan or Jeevan Anand";
+            } else if (age > 30 && age <= 45) {
+                plan = "LIC Jeevan Labh or New Endowment Plan";
+            } else if (age > 45 && age <= 60) {
+                plan = "LIC Jeevan Shanti (Pension Plan)";
+            } else if (age > 60) {
+                plan = "Pradhan Mantri Vaya Vandana Yojana (Senior Citizens)";
+            } else {
+                plan = "Please enter a valid age.";
+            }
+
+            resultDiv.innerHTML = `Recommended Plan: <strong>${plan}</strong>`;
+        }
+    </script>
+
+</body>
+</html>

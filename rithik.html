@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Incrementor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 90px;
+    }
+    #count {
+      font-size: 200px;
+      margin-bottom: 30px;
+    }
+    button {
+      font-size: 50px;
+      padding: 10px 20px;
+      cursor: pointer;
+      testline:center
+    }
+  </style>
+</head>
+<body>
+
+  <div id="count">0</div>
+  <button id="incrementBtn">Increment</button>
+
+  <script>
+    // Get references to elements
+    const countEl = document.getElementById('count');
+    const incrementBtn = document.getElementById('incrementBtn');
+
+    // Initialize count
+    let count = 0;
+
+    // Add click event to increment the count
+    incrementBtn.addEventListener('click', () => {
+      count++;
+      countEl.textContent = count;
+    });
+  </script>
+
+</body>
+</html>
